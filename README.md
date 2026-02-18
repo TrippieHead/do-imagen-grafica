@@ -1,6 +1,6 @@
-# Do Imagen Grafica - Landing Page
+# Do Imágen Gráfica - Landing Page
 
-Landing page moderna para Do Imagen Grafica, desarrollada con Next.js y TypeScript.
+Landing page moderna y personalizada para Do Imágen Gráfica, desarrollada con Next.js y TypeScript. Se puede visitar en doimagengrafica.com.ar
 
 ## 🚀 Características
 
@@ -10,29 +10,8 @@ Landing page moderna para Do Imagen Grafica, desarrollada con Next.js y TypeScri
 - **Totalmente responsive** para todos los dispositivos
 - **Componentes modulares** y reutilizables
 - **Animaciones suaves** y efectos hover
-
-## 📁 Estructura del Proyecto
-
-```
-.
-├── pages/
-│   ├── _app.tsx          # Configuración de la app
-│   └── index.tsx         # Página principal
-├── components/
-│   ├── Header.tsx        # Navegación
-│   ├── Hero.tsx          # Sección hero
-│   ├── Services.tsx      # Servicios
-│   ├── Portfolio.tsx     # Portafolio
-│   ├── Testimonials.tsx  # Testimonios
-│   ├── Contact.tsx       # Formulario de contacto
-│   └── Footer.tsx        # Footer
-├── styles/
-│   └── globals.css       # Estilos globales
-└── public/               # Archivos estáticos
-```
+- **Implementacion** de SEO
 
 ## 📄 Licencia
 
 Este proyecto es privado y pertenece a Do Imagen Grafica.
-
-
