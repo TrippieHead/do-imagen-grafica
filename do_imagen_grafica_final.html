@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Do Imágen Gráfica - Diseño e Impresión</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Do Imagen Gráfica: diseño gráfico, impresión digital y offset, cartelería y más." />
+  <style>
+    :root {
+      --primary: #00ff00;
+      --primary-dark: #00cc00;
+      --accent: #00ff00;
+      --bg: #000000;
+      --bg-light: #111111;
+      --text: #e6edf3;
+      --muted: #8b949e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0a1a0a 0, #000000 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(3, 7, 18, 0.85);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #00ff00;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #020617;
+      font-size: 0.8rem;
+      font-weight: 900;
+      box-shadow: 0 0 22px rgba(0, 255, 0, 0.55);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.2rem;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-nav {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.28), rgba(15, 23, 42, 0.9));
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-nav:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.8);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      padding: 0.2rem 0.7rem 0.2rem 0.2rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .tag-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #22c55e, #16a34a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.7);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #f97316, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 34rem;
+      margin-bottom: 1.6rem;
+      font-size: 0.98rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.6rem;
+    }
+
+    .btn-primary {
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      color: #020617;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.95);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 22px 40px rgba(15, 23, 42, 1);
+    }
+
+    .btn-secondary {
+      padding: 0.85rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(15, 23, 42, 1);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      display: block;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    /* Hero card */
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.96));
+      border-radius: 1.7rem;
+      padding: 1.5rem 1.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow:
+        0 18px 45px rgba(15, 23, 42, 1),
+        0 0 40px rgba(56, 189, 248, 0.4);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 0, rgba(56, 189, 248, 0.38), transparent 55%),
+        radial-gradient(circle at 80% 120%, rgba(249, 115, 22, 0.4), transparent 60%);
+      opacity: 0.55;
+      z-index: -1;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .hero-card-badge {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .hero-card-main {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .mockup {
+      border-radius: 1.2rem;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: linear-gradient(135deg, #020617, #0b1120);
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 0.9rem;
+    }
+
+    .mockup-left {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.35), rgba(15, 23, 42, 1));
+      border-radius: 0.85rem;
+      padding: 0.7rem;
+      color: var(--text);
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      position: relative;
+    }
+
+    .mockup-bar {
+      display: flex;
+      gap: 0.3rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .mockup-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #f59e0b;
+      opacity: 0.8;
+    }
+
+    .mockup-dot:nth-child(1) { background: #f97373; }
+    .mockup-dot:nth-child(2) { background: #eab308; }
+    .mockup-dot:nth-child(3) { background: #22c55e; }
+
+    .mockup-line {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(226, 232, 240, 0.65);
+      max-width: 80%;
+    }
+
+    .mockup-gradient {
+      margin-top: 0.4rem;
+      flex: 1;
+      border-radius: 0.7rem;
+      background: linear-gradient(145deg, #f97316, #fb7185, #22c55e, #38bdf8);
+      opacity: 0.9;
+    }
+
+    .mockup-right {
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .mockup-tag {
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: inline-flex;
+      width: fit-content;
+      gap: 0.3rem;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+      padding-top: 0.9rem;
+      margin-top: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-card-metrics {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* Secciones genéricas */
+    section {
+      padding: 3.2rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 0.6rem;
+      font-size: 1.7rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Servicios */
+    .grid {
+      display: grid;
+      gap: 1.8rem;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--bg-light);
+      border-radius: 1.1rem;
+      padding: 1.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.8);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow:
+        0 24px 45px rgba(15, 23, 42, 1),
+        0 0 26px rgba(56, 189, 248, 0.45);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .pill span {
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    /* Portafolio */
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portfolio-item {
+      border-radius: 1rem;
+      overflow: hidden;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portfolio-thumb {
+      background: linear-gradient(135deg, #22c55e, #38bdf8);
+      height: 150px;
+    }
+
+    .portfolio-content {
+      padding: 1rem 1.1rem 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .portfolio-content h3 {
+      margin-bottom: 0.2rem;
+      font-size: 1rem;
+    }
+
+    .portfolio-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Testimonios */
+    .testimonial {
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.23), rgba(15, 23, 42, 1));
+      border-radius: 1rem;
+      padding: 1.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.9rem;
+    }
+
+    .testimonial p {
+      margin-bottom: 0.8rem;
+    }
+
+    .testimonial strong {
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .testimonial span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* Contacto */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    form {
+      background: var(--bg-light);
+      border-radius: 1.2rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.7rem;
+      border-radius: 0.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      background: #020617;
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.6);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0 1.6rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.35);
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        display: none;
+      }
+
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">
+          <div class="logo-mark">DO</div>
+          <span>Do Imagen Gráfica</span>
+        </div>
+        <div class="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#portafolio">Trabajos</a>
+          <a href="#testimonios">Clientes</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <button class="btn-nav" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">
+          Solicitar presupuesto
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="tag">
+          <div class="tag-dot">★</div>
+          Impresiones rápidas, colores perfectos
+        </div>
+        <h1>
+          Tu marca merece<br />
+          <span>una gráfica que impacte</span>
+        </h1>
+        <p>
+          Diseñamos y producimos todo lo que tu negocio necesita: tarjetas personales, folletos,
+          cartelería, vinilos, packaging y más. Desde la idea hasta el producto final, con calidad
+          profesional y entregas a tiempo.
+        </p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">
+            Pedir cotización ahora →
+          </button>
+          <button class="btn-secondary" onclick="document.getElementById('portafolio').scrollIntoView({behavior:'smooth'})">
+            Ver trabajos realizados
+          </button>
+        </div>
+        <div class="hero-meta">
+          <div>
+            <strong>10+ años</strong>
+            de experiencia en diseño e impresión
+          </div>
+          <div>
+            <strong>72h promedio</strong>
+            en trabajos estándar
+          </div>
+          <div>
+            <strong>+300 marcas</strong>
+            confían en nuestra gráfica
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-title">Panel de producción</div>
+          <div class="hero-card-badge">
+            <span class="badge-dot"></span>
+            Colores calibrados
+          </div>
+        </div>
+
+        <div class="hero-card-main">
+          <div class="mockup">
+            <div class="mockup-left">
+              <div class="mockup-bar">
+                <div class="mockup-dot"></div>
+                <div class="mockup-dot"></div>
+                <div class="mockup-dot"></div>
+              </div>
+              <div class="mockup-line"></div>
+              <div class="mockup-line" style="max-width: 60%; opacity: .7;"></div>
+              <div class="mockup-gradient"></div>
+            </div>
+            <div class="mockup-right">
+              <div class="mockup-tag">
+                <span class="badge-dot"></span>
+                Impresión offset & digital
+              </div>
+              <p>
+                Revisamos cada archivo, ajustamos sangrados y colores para que tus piezas salgan
+                perfectas desde la primera tirada.
+              </p>
+              <p>
+                Soporte en diseño, selección de papeles y terminaciones especiales para que tu marca
+                se destaque.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card-footer">
+          <div class="hero-card-metrics">
+            <div class="metric">
+              <strong>98%</strong>
+              de pedidos en fecha
+            </div>
+            <div class="metric">
+              <strong>4.9/5</strong>
+              valoración de clientes
+            </div>
+          </div>
+          <div>Listos para tu próximo proyecto.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios">
+    <div class="container">
+      <h2 class="section-title">Servicios de impresión y diseño</h2>
+      <p class="section-subtitle">
+        Todo lo que necesitas para comunicar tu marca con claridad y estilo.
+      </p>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Identidad visual & papelería</h3>
+          <p>
+            Tarjetas personales, hojas membretadas, sobres, carpetas y todo el kit de presentación
+            para tu empresa.
+          </p>
+          <div class="pill">
+            <span>Tarjetas</span>
+            <span>Carpetas</span>
+            <span>Hojas membretadas</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Impresión comercial</h3>
+          <p>
+            Folletos, catálogos, flyers, menús y revistas con terminaciones profesionales y colores
+            consistentes.
+          </p>
+          <div class="pill">
+            <span>Folletos</span>
+            <span>Flyers</span>
+            <span>Catálogos</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Gran formato & cartelería</h3>
+          <p>
+            Banners, lonas, vinilos, ploteos y gráfica para vidrieras, vehículos y eventos
+            corporativos.
+          </p>
+          <div class="pill">
+            <span>Vinilos</span>
+            <span>Lonas</span>
+            <span>Backlights</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portafolio -->
+  <section id="portafolio">
+    <div class="container">
+      <h2 class="section-title">Algunos de nuestros trabajos</h2>
+      <p class="section-subtitle">
+        Proyectos recientes para marcas que apuestan por una imagen profesional.
+      </p>
+
+      <div class="grid grid-2">
+        <div class="portfolio-item">
+          <div class="portfolio-thumb"></div>
+          <div class="portfolio-content">
+            <h3>Identidad completa para cafetería</h3>
+            <p>
+              Diseño e impresión de tarjetas, menú, stickers y packaging con un estilo cálido y
+              cercano.
+            </p>
+            <div class="portfolio-meta">
+              <span>Cafetería El Patio</span>
+              <span>Branding & Impresión</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item">
+          <div class="portfolio-thumb" style="background: linear-gradient(135deg,#38bdf8,#6366f1);"></div>
+          <div class="portfolio-content">
+            <h3>Gráfica para local comercial</h3>
+            <p>
+              Vidriera completa en vinilo, carteles interiores y ploteo de mostrador para una
+              tienda de tecnología.
+            </p>
+            <div class="portfolio-meta">
+              <span>TechLab Store</span>
+              <span>Gran formato</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section id="testimonios">
+    <div class="container">
+      <h2 class="section-title">Clientes que nos recomiendan</h2>
+      <p class="section-subtitle">
+        Trabajamos codo a codo con cada cliente para lograr el resultado que imagina.
+      </p>
+
+      <div class="grid grid-2">
+        <div class="testimonial">
+          <p>
+            “Nos acompañan desde que abrimos el local. Siempre cumplen con los tiempos y cuidan
+            cada detalle de impresión. Nuestros clientes notan la diferencia.”
+          </p>
+          <strong>María López</strong>
+          <span>Dueña de Panadería La Esquina</span>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            “Les mandamos los archivos y ellos se encargan del resto. La calidad de los catálogos y
+            folletos es excelente, y se nota en las ventas.”
+          </p>
+          <strong>Carlos Fernández</strong>
+          <span>Gerente de Marketing, Grupo Nova</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <div class="container">
+      <h2 class="section-title">Contanos tu proyecto</h2>
+      <p class="section-subtitle">
+        Completá el formulario o escribinos por WhatsApp para recibir un presupuesto sin compromiso.
+      </p>
+
+      <div class="contact-wrapper">
+        <form>
+          <div class="form-group">
+            <label for="nombre">Nombre y apellido</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" />
+          </div>
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="tu-correo@ejemplo.com" />
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono / WhatsApp</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ej: +54 9 11 5555-5555" />
+          </div>
+          <div class="form-group">
+            <label for="servicio">¿Qué necesitás imprimir?</label>
+            <input
+              type="text"
+              id="servicio"
+              name="servicio"
+              placeholder="Ej: 500 tarjetas personales, folletería, cartelería..."
+            />
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Detalles adicionales</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              placeholder="Contanos un poco más sobre tu negocio y lo que estás buscando."
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+            Enviar consulta
+          </button>
+        </form>
+
+        <div class="contact-info">
+          <div class="contact-item">
+            <strong>Datos de contacto</strong>
+            <span>📍 Dirección: Completar con la dirección de tu gráfica</span><br />
+            <span>📞 Teléfono: Completar con número de contacto</span><br />
+            <span>✉️ Email: info@tugrafica.com</span>
+          </div>
+          <div class="contact-item">
+            <strong>Horarios de atención</strong>
+            <span>Lunes a Viernes de 9 a 18 hs</span><br />
+            <span>Sábados de 9 a 13 hs</span>
+          </div>
+          <div class="contact-item">
+            <strong>También podemos ayudarte con</strong>
+            <span>Diseño de logos, retoque de imágenes, armado de originales para imprenta.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Do Imagen Gráfica. Todos los derechos reservados.</div>
+      <div>Diseñamos e imprimimos para que tu marca se vea increíble.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Año automático en el footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
