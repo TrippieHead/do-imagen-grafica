@@ -1,16 +1,19 @@
+import { motion } from 'framer-motion'
+import { fadeLeft, fadeRight, fadeUp, staggerContainer, viewportOnce } from '@/components/animations'
+
 export default function Contact() {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    
+
     const form = e.currentTarget
     const formData = new FormData(form)
-    
+
     const nombre = formData.get('nombre') as string
     const email = formData.get('email') as string
     const telefono = formData.get('telefono') as string
     const servicio = formData.get('servicio') as string
     const mensaje = formData.get('mensaje') as string
-    
+
     // Construir el mensaje para WhatsApp
     const mensajeWhatsApp = `Hola! Me interesa solicitar información sobre sus servicios.
 
@@ -27,22 +30,27 @@ Gracias!`
 
     // Codificar el mensaje para URL
     const mensajeCodificado = encodeURIComponent(mensajeWhatsApp)
-    
+
     // Abrir WhatsApp con el mensaje prellenado
     const whatsappUrl = `https://wa.me/5493513870127?text=${mensajeCodificado}`
     window.open(whatsappUrl, '_blank')
   }
 
   return (
-    <section
+    <motion.section
       id="contacto"
+      initial="hidden"
+      whileInView="show"
+      viewport={viewportOnce}
+      variants={fadeUp}
       style={{
         padding: '3.2rem 0',
         background: '#000000',
       }}
     >
       <div className="container">
-        <h2
+        <motion.h2
+          variants={fadeUp}
           className="section-title"
           style={{
             textAlign: 'center',
@@ -52,8 +60,9 @@ Gracias!`
           }}
         >
           Contanos tu proyecto
-        </h2>
-        <p
+        </motion.h2>
+        <motion.p
+          variants={fadeUp}
           className="section-subtitle"
           style={{
             textAlign: 'center',
@@ -63,9 +72,10 @@ Gracias!`
           }}
         >
           Completá el formulario o escribinos por WhatsApp para recibir un presupuesto sin compromiso.
-        </p>
+        </motion.p>
 
-        <div
+        <motion.div
+          variants={staggerContainer(0.14, 0.12)}
           className="contact-wrapper"
           style={{
             display: 'grid',
@@ -74,7 +84,8 @@ Gracias!`
             alignItems: 'flex-start',
           }}
         >
-          <form
+          <motion.form
+            variants={fadeRight}
             onSubmit={handleSubmit}
             style={{
               background: '#1a1a1a',
@@ -338,9 +349,10 @@ Gracias!`
             >
               Enviar consulta
             </button>
-          </form>
+          </motion.form>
 
-          <div
+          <motion.div
+            variants={fadeLeft}
             className="contact-info"
             style={{
               fontSize: '0.94rem',
@@ -375,7 +387,7 @@ Gracias!`
               >
                 Horarios de atención
               </strong>
-              <span>Lunes a Viernes de 8:30 a 18 hs</span>
+              <span>Lunes a Viernes de 8:30 a 18hs</span>
               <br />
             </div>
             <div className="contact-item">
@@ -414,10 +426,10 @@ Gracias!`
                 title="Ubicación Do Imagen Grafica - Colombres 1152, Córdoba"
               ></iframe>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   )
 }
 

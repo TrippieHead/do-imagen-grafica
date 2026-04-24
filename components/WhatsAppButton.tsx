@@ -1,6 +1,12 @@
+import { motion } from 'framer-motion'
+import { softScale } from '@/components/animations'
+
 export default function WhatsAppButton() {
   return (
-    <a
+    <motion.a
+      initial="hidden"
+      animate="show"
+      variants={softScale}
       href="https://wa.me/5493513870127"
       target="_blank"
       rel="noopener noreferrer"
@@ -42,7 +48,7 @@ export default function WhatsAppButton() {
           fill="#ffffff"
         />
       </svg>
-    </a>
+    </motion.a>
   )
 }
 

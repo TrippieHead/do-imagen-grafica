@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { useRouter } from 'next/router'
+import { motion } from 'framer-motion'
+import { fadeDown, staggerContainer } from '@/components/animations'
 
 export default function Header() {
+  const router = useRouter()
   const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,18 +24,58 @@ export default function Header() {
     }
   }
 
+  const navigateToSection = async (id: string) => {
+    setMenuOpen(false)
+
+    if (router.pathname === '/') {
+      scrollToSection(id)
+      return
+    }
+
+    await router.push(`/#${id}`)
+  }
+
   return (
     <>
-      {/* Solución CSS Nativa: Esto fuerza el ocultamiento en móvil sin depender de Tailwind */}
+      {/* Estilos responsivos */}
       <style jsx global>{`
         @media (max-width: 768px) {
           .mobile-hidden {
             display: none !important;
           }
+          .desktop-only {
+            display: none !important;
+          }
+          .mobile-menu-btn {
+            display: flex !important;
+          }
+          .mobile-nav {
+            display: ${menuOpen ? 'flex' : 'none'} !important;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.3);
+            gap: 1rem;
+          }
+        }
+        .mobile-menu-btn {
+          display: none;
+          background: none;
+          border: none;
+          color: white;
+          font-size: 1.5rem;
+          cursor: pointer;
         }
       `}</style>
 
-      <header
+      <motion.header
+        initial="hidden"
+        animate="show"
+        variants={fadeDown}
         style={{
           position: 'sticky',
           top: 0,
@@ -42,15 +87,19 @@ export default function Header() {
         }}
       >
         <div className="container">
-          <nav
+          <motion.nav
+            variants={staggerContainer(0.08, 0.08)}
+            initial="hidden"
+            animate="show"
             style={{
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              padding: '0.9rem 0',
+              padding: '0.3rem 0',
             }}
           >
-            <div
+            <motion.div
+              variants={fadeDown}
               className="logo"
               style={{
                 display: 'flex',
@@ -65,33 +114,42 @@ export default function Header() {
               <Image
                 src="/logo.png"
                 alt="Do Imagen Grafica Logo"
-                width={30}
-                height={30}
+                width={40}
+                height={40}
                 style={{
-                  width: '60px',
-                  height: '60px',
+                  width: '97px',
+                  height: '80px',
                   objectFit: 'contain',
                 }}
               />
-              <span>
+              <span style={{ fontSize: '1.05rem' }}>
                 {/* Aquí aplicamos la clase que definimos arriba */}
                 <span className="mobile-hidden">Do </span>
                 Imágen Gráfica
               </span>
-            </div>
-            <div
-              className="nav-links"
+            </motion.div>
+            <button
+              className="mobile-menu-btn"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
+            >
+              ☰
+            </button>
+            <motion.div
+              variants={fadeDown}
+              className={`nav-links ${menuOpen ? 'mobile-nav' : 'desktop-only'}`}
               style={{
                 display: 'flex',
                 gap: '1.5rem',
                 fontSize: '1.05rem',
+                alignItems: 'center',
               }}
             >
               <a
                 href="#servicios"
-                onClick={(e) => {
+                onClick={async (e) => {
                   e.preventDefault()
-                  scrollToSection('servicios')
+                  await navigateToSection('servicios')
                 }}
                 style={{
                   color: '#999999',
@@ -106,9 +164,9 @@ export default function Header() {
               </a>
               <a
                 href="#portafolio"
-                onClick={(e) => {
+                onClick={async (e) => {
                   e.preventDefault()
-                  scrollToSection('portafolio')
+                  await navigateToSection('portafolio')
                 }}
                 style={{
                   color: '#999999',
@@ -123,9 +181,9 @@ export default function Header() {
               </a>
               <a
                 href="#testimonios"
-                onClick={(e) => {
+                onClick={async (e) => {
                   e.preventDefault()
-                  scrollToSection('testimonios')
+                  await navigateToSection('testimonios')
                 }}
                 style={{
                   color: '#999999',
@@ -140,9 +198,9 @@ export default function Header() {
               </a>
               <a
                 href="#contacto"
-                onClick={(e) => {
+                onClick={async (e) => {
                   e.preventDefault()
-                  scrollToSection('contacto')
+                  await navigateToSection('contacto')
                 }}
                 style={{
                   color: '#999999',
@@ -155,37 +213,39 @@ export default function Header() {
               >
                 Contacto
               </a>
-            </div>
-            <button
-              className="btn-nav"
-              onClick={() => scrollToSection('contacto')}
-              style={{
-                padding: '0.5rem 1.1rem',
-                borderRadius: '999px',
-                border: '1px solid rgba(0, 255, 0, 0.45)',
-                background: 'rgba(0, 255, 0, 0.1)',
-                color: '#ffffff',
-                fontSize: '0.94rem',
-                cursor: 'pointer',
-                transition: 'all 0.15s ease',
-                whiteSpace: 'nowrap',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(0, 255, 0, 0.2)'
-                e.currentTarget.style.transform = 'translateY(-1px)'
-                e.currentTarget.style.boxShadow = '0 10px 24px rgba(0, 255, 0, 0.3)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'rgba(0, 255, 0, 0.1)'
-                e.currentTarget.style.transform = 'translateY(0)'
-                e.currentTarget.style.boxShadow = 'none'
-              }}
-            >
-              Solicitar presupuesto
-            </button>
-          </nav>
+              <button
+                className="btn-nav"
+                onClick={async () => {
+                  await navigateToSection('contacto')
+                }}
+                style={{
+                  padding: '0.5rem 1.1rem',
+                  borderRadius: '999px',
+                  border: '1px solid rgba(0, 255, 0, 0.45)',
+                  background: 'rgba(0, 255, 0, 0.1)',
+                  color: '#ffffff',
+                  fontSize: '0.94rem',
+                  cursor: 'pointer',
+                  transition: 'all 0.15s ease',
+                  whiteSpace: 'nowrap',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'rgba(0, 255, 0, 0.2)'
+                  e.currentTarget.style.transform = 'translateY(-1px)'
+                  e.currentTarget.style.boxShadow = '0 10px 24px rgba(0, 255, 0, 0.3)'
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'rgba(0, 255, 0, 0.1)'
+                  e.currentTarget.style.transform = 'translateY(0)'
+                  e.currentTarget.style.boxShadow = 'none'
+                }}
+              >
+                Solicitar presupuesto
+              </button>
+            </motion.div>
+          </motion.nav>
         </div>
-      </header>
+      </motion.header>
     </>
   )
 }

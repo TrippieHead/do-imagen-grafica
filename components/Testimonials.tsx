@@ -1,3 +1,6 @@
+import { motion } from 'framer-motion'
+import { fadeUp, softScale, staggerContainer, viewportOnce } from '@/components/animations'
+
 export default function Testimonials() {
   const testimonials = [
     {
@@ -13,15 +16,20 @@ export default function Testimonials() {
   ]
 
   return (
-    <section
+    <motion.section
       id="testimonios"
+      initial="hidden"
+      whileInView="show"
+      viewport={viewportOnce}
+      variants={fadeUp}
       style={{
         padding: '3.2rem 0',
         background: 'radial-gradient(circle at center, #0a0a0a 0, #000000 100%)',
       }}
     >
       <div className="container">
-        <h2
+        <motion.h2
+          variants={fadeUp}
           className="section-title"
           style={{
             textAlign: 'center',
@@ -31,8 +39,9 @@ export default function Testimonials() {
           }}
         >
           Clientes que nos recomiendan
-        </h2>
-        <p
+        </motion.h2>
+        <motion.p
+          variants={fadeUp}
           className="section-subtitle"
           style={{
             textAlign: 'center',
@@ -42,9 +51,10 @@ export default function Testimonials() {
           }}
         >
           Trabajamos codo a codo con cada cliente para lograr el resultado que imagina.
-        </p>
+        </motion.p>
 
-        <div
+        <motion.div
+          variants={staggerContainer(0.16, 0.12)}
           className="grid grid-2"
           style={{
             display: 'grid',
@@ -53,8 +63,9 @@ export default function Testimonials() {
           }}
         >
           {testimonials.map((testimonial, index) => (
-            <div
+            <motion.div
               key={index}
+              variants={softScale}
               className="testimonial"
               style={{
                 background: 'radial-gradient(circle at top, rgba(0, 255, 0, 0.23), rgba(0, 0, 0, 1))',
@@ -91,11 +102,11 @@ export default function Testimonials() {
               >
                 {testimonial.role}
               </span>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   )
 }
 

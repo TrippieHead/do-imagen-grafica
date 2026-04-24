@@ -13,13 +13,10 @@ export default function Home() {
     <>
       <Head>
         <title>Do Imágen Gráfica - Ploteo, Cartelería e Impresión</title>
-        <meta name="description" content="Do Imagen Grafica: ploteo, desploteo, ploteo vehicular, cartelería industrial, comercial y personal. Diseño e impresión de banners, vinilos, lonas y más." />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/logo.png" />
-        <link rel="shortcut icon" href="/logo.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/logo.png" />
-        <link rel="icon" href="/logo.png" />
+        <meta
+          name="description"
+          content="Do Imagen Grafica: ploteo, desploteo, ploteo vehicular, carteleria industrial, comercial y personal. Diseno e impresion de banners, vinilos, lonas y mas."
+        />
       </Head>
       <Header />
       <Hero />
@@ -32,4 +29,3 @@ export default function Home() {
     </>
   )
 }
-

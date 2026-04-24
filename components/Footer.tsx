@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { fadeUp } from '@/components/animations'
 
 export default function Footer() {
   const [year, setYear] = useState(2024)
@@ -8,7 +10,11 @@ export default function Footer() {
   }, [])
 
   return (
-    <footer
+    <motion.footer
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.6 }}
+      variants={fadeUp}
       style={{
         padding: '2rem 0 1.6rem',
         borderTop: '1px solid rgba(0, 255, 0, 0.35)',
@@ -74,6 +80,6 @@ export default function Footer() {
           </a>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   )
 }

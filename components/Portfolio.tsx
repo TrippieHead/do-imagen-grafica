@@ -1,4 +1,6 @@
 import Image from 'next/image'
+import { motion } from 'framer-motion'
+import { fadeUp, softScale, staggerContainer, viewportOnce } from '@/components/animations'
 
 export default function Portfolio() {
   const projectImages = [
@@ -12,7 +14,7 @@ export default function Portfolio() {
 
   const projects = [
     {
-      title: 'Cartelería Comercial',
+      title: 'Proyecto Integral',
       description:
         'Fachada comercial con revestimiento en ACM, letras corpóreas LED retroiluminadas y diseño moderno de alto impacto visual.',
       client: 'Montironi',
@@ -62,15 +64,20 @@ export default function Portfolio() {
   ]
 
   return (
-    <section
+    <motion.section
       id="portafolio"
+      initial="hidden"
+      whileInView="show"
+      viewport={viewportOnce}
+      variants={fadeUp}
       style={{
         padding: '3.2rem 0',
         background: '#000000',
       }}
     >
       <div className="container">
-        <h2
+        <motion.h2
+          variants={fadeUp}
           className="section-title"
           style={{
             textAlign: 'center',
@@ -80,8 +87,9 @@ export default function Portfolio() {
           }}
         >
           Algunos de nuestros trabajos
-        </h2>
-        <p
+        </motion.h2>
+        <motion.p
+          variants={fadeUp}
           className="section-subtitle"
           style={{
             textAlign: 'center',
@@ -91,9 +99,10 @@ export default function Portfolio() {
           }}
         >
           Proyectos recientes para marcas que apuestan por una imágen profesional.
-        </p>
+        </motion.p>
 
-        <div
+        <motion.div
+          variants={staggerContainer(0.14, 0.12)}
           className="grid grid-2"
           style={{
             display: 'grid',
@@ -102,8 +111,9 @@ export default function Portfolio() {
           }}
         >
           {projects.map((project, index) => (
-            <div
+            <motion.div
               key={index}
+              variants={softScale}
               className="portfolio-item"
               style={{
                 borderRadius: '1rem',
@@ -194,11 +204,11 @@ export default function Portfolio() {
                   </span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   )
 }
 

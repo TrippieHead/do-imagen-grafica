@@ -1,9 +1,11 @@
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
+import { fadeLeft, fadeRight, fadeUp, softScale, staggerContainer } from '@/components/animations'
 
 export default function Hero() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  
+
   const images = [
     '/cartel2.jpeg',
     '/cartel4.jpeg',
@@ -28,7 +30,10 @@ export default function Hero() {
   }
 
   return (
-    <section
+    <motion.section
+      initial="hidden"
+      animate="show"
+      variants={fadeUp}
       className="hero"
       style={{
         padding: '4.5rem 0 3.5rem',
@@ -36,17 +41,19 @@ export default function Hero() {
       }}
     >
       <div className="container">
-        <div
+        <motion.div
+          variants={staggerContainer(0.12, 0.1)}
           className="hero-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: '1.1fr 1fr',
+            gridTemplateColumns: '1fr 1.1fr',
             gap: '3rem',
             alignItems: 'center',
           }}
         >
-          <div>
-            <div
+          <motion.div variants={fadeRight}>
+            <motion.div
+              variants={softScale}
               className="tag"
               style={{
                 display: 'inline-flex',
@@ -79,9 +86,10 @@ export default function Hero() {
               >
                 ★
               </div>
-              Producción gráfica integral con eficacia garantizada
-            </div>
-            <h1
+              Producción gráfica integral con eficacia asegurada
+            </motion.div>
+            <motion.h1
+              variants={fadeUp}
               style={{
                 fontSize: 'clamp(2.4rem, 4vw, 3.2rem)',
                 lineHeight: 1.1,
@@ -90,7 +98,7 @@ export default function Hero() {
               }}
             >
               Hacemos que tu marca se vea en
-              
+
               <span
                 style={{
                   background: 'linear-gradient(90deg, #00ff00, #33ff33)',
@@ -99,10 +107,11 @@ export default function Hero() {
                   backgroundClip: 'text',
                 }}
               >
-              &nbsp;grande
+                &nbsp;grande
               </span>
-            </h1>
-            <p
+            </motion.h1>
+            <motion.p
+              variants={fadeUp}
               style={{
                 color: '#999999',
                 maxWidth: '34rem',
@@ -111,10 +120,11 @@ export default function Hero() {
               }}
             >
               Realizamos ploteos, desploteos, ploteo vehicular, cartelería industrial, comercial y
-              personal. Diseñamos e imprimimos banners, vinilos, lonas, esmerilados y más. Optimizamos 
+              personal. Diseñamos e imprimimos banners, vinilos, lonas, esmerilados y más. Optimizamos
               cada proceso para garantizar resultados de calidad y entregas puntuales en todos nuestros proyectos.
-            </p>
-            <div
+            </motion.p>
+            <motion.div
+              variants={fadeUp}
               className="hero-cta"
               style={{
                 display: 'flex',
@@ -180,8 +190,9 @@ export default function Hero() {
               >
                 Ver trabajos realizados
               </button>
-            </div>
-            <div
+            </motion.div>
+            <motion.div
+              variants={fadeUp}
               className="hero-meta"
               style={{
                 display: 'flex',
@@ -197,17 +208,18 @@ export default function Hero() {
                 </strong>
                 de experiencia en ploteo e impresión
               </div>
-  
+
               <div>
                 <strong style={{ display: 'block', color: '#ffffff', fontSize: '1rem' }}>
                   +100 marcas
                 </strong>
                 confían en nuestra gráfica
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
-          <div
+          <motion.div
+            variants={fadeLeft}
             className="hero-card"
             style={{
               background: 'radial-gradient(circle at top left, rgba(0, 255, 0, 0.2), rgba(0, 0, 0, 0.96))',
@@ -219,7 +231,8 @@ export default function Hero() {
               overflow: 'hidden',
             }}
           >
-            <div
+            <motion.div
+              variants={softScale}
               style={{
                 position: 'relative',
                 width: '100%',
@@ -250,11 +263,11 @@ export default function Hero() {
                   }}
                 />
               ))}
-            </div>
-          </div>
-        </div>
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   )
 }
 
