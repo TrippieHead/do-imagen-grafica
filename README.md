@@ -8,10 +8,9 @@ Se puede visitar en doimagengrafica.com.ar
 
 - **Next.js 14** con Page Router
 - **TypeScript** para type safety
-- **Diseño moderno** con paleta de colores personalizada (#00ff00, #000000, #ffffff)
+- **Diseño moderno** con paleta de colores personalizada
 - **Totalmente responsive** para todos los dispositivos
 - **Componentes modulares** y reutilizables
-- **Animaciones suaves** y efectos hover
 - **Implementacion** de SEO
 
 ## 📄 Licencia
